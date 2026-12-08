@@ -1,0 +1,2 @@
+# Zero external runtime dependencies required (uses Python standard library urllib & json).
+# Works with Python 3.9+ out of the box.
