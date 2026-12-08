@@ -97,6 +97,19 @@ public sealed class SteroidAuthClient : IDisposable
     public ClientUserInfo? CurrentUser { get; private set; }
     public IReadOnlyDictionary<string, string> PublicVariables { get; private set; } = new Dictionary<string, string>();
     public bool IsAuthenticated => !string.IsNullOrEmpty(_accessToken);
+    public bool HasSubscriptionLevel(int level) => IsAuthenticated && (CurrentUser?.SubscriptionLevel ?? 0) >= level;
+
+    public Task<SteroidResponse<object>> CheckVersionAsync(CancellationToken ct = default) =>
+        PostAsync<object>("api/v1/client/version/check", new
+        {
+            applicationId = _applicationId, name = _name, ownerId = _ownerId, secret = _secret, version = _version
+        }, ct);
+
+    public Task<SteroidResponse<object>> ValidateLicenseAsync(string licenseKey, CancellationToken ct = default) =>
+        PostAsync<object>("api/v1/client/license/validate", new
+        {
+            applicationId = _applicationId, name = _name, ownerId = _ownerId, secret = _secret, licenseKey, hwid = Hwid, installationId = Hwid
+        }, ct);
 
     public SteroidAuthClient(
         string name,

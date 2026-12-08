@@ -22,6 +22,7 @@ struct UserInfo {
     std::string username;
     std::string email;
     std::string subscriptionTier;
+    int subscriptionLevel = 0;
     std::string expiresAt;
     std::string hwid;
     bool isLifetime = false;
@@ -39,7 +40,6 @@ struct SteroidResult {
 
 class SteroidAuthClient {
 public:
-    /// Connect using Application Name + Owner ID + App Secret (recommended)
     SteroidAuthClient(
         std::string name,
         std::string ownerId,
@@ -54,7 +54,6 @@ public:
           baseUrl_(TrimTrailingSlash(std::move(baseUrl))),
           hwid_(hwid.empty() ? GetSystemHwid() : std::move(hwid)) {}
 
-    /// Connect using Public Application ID (app_...)
     static SteroidAuthClient FromAppId(
         std::string applicationId,
         std::string version = "1.0.0",
@@ -75,8 +74,13 @@ public:
           hwid_(GetSystemHwid()) {}
 
     const std::string& Hwid() const { return hwid_; }
+    const std::string& ApplicationId() const { return appId_; }
     const UserInfo& CurrentUser() const { return currentUser_; }
     bool IsAuthenticated() const { return !accessToken_.empty(); }
+
+    bool HasSubscriptionLevel(int requiredLevel) const {
+        return IsAuthenticated() && currentUser_.subscriptionLevel >= requiredLevel;
+    }
 
     SteroidResult Initialize() {
         std::string json = "{" + IdentityFields() + "\"version\":\"" + Escape(version_) + "\"}";
@@ -86,6 +90,11 @@ public:
             if (!pub.empty()) appId_ = pub;
         }
         return res;
+    }
+
+    SteroidResult CheckVersion() {
+        std::string json = "{" + IdentityFields() + "\"version\":\"" + Escape(version_) + "\"}";
+        return Request("POST", "/api/v1/client/version/check", json, false);
     }
 
     SteroidResult Login(const std::string& username, const std::string& password) {
@@ -154,6 +163,13 @@ public:
         return res;
     }
 
+    SteroidResult RefreshSession() {
+        std::string json = "{" + IdentityFields() + "\"refreshToken\":\"" + Escape(refreshToken_) + "\"}";
+        auto res = Request("POST", "/api/v1/client/session/refresh", json, true);
+        ApplySession(res);
+        return res;
+    }
+
     SteroidResult GetSubscriptions() {
         return Request("POST", "/api/v1/client/subscription/validate", "{}", true);
     }
@@ -163,6 +179,10 @@ public:
         auto res = Request("POST", "/api/v1/client/variables/get", json, !accessToken_.empty());
         if (!res.success) return "";
         return ExtractString(res.rawJson, "value");
+    }
+
+    SteroidResult ListFiles() {
+        return Request("GET", "/api/v1/client/files", "", true);
     }
 
     SteroidResult Logout() {
@@ -254,11 +274,24 @@ private:
         return out;
     }
 
+    static int ExtractInt(const std::string& json, const std::string& key, int fallback = 0) {
+        std::string needle = "\"" + key + "\":";
+        auto pos = json.find(needle);
+        if (pos == std::string::npos) return fallback;
+        pos += needle.size();
+        try {
+            return std::stoi(json.substr(pos));
+        } catch (...) {
+            return fallback;
+        }
+    }
+
     void PopulateUser(SteroidResult& res) {
         res.user.id = ExtractString(res.rawJson, "id");
         res.user.username = ExtractString(res.rawJson, "username");
         res.user.email = ExtractString(res.rawJson, "email");
         res.user.subscriptionTier = ExtractString(res.rawJson, "subscriptionTier");
+        res.user.subscriptionLevel = ExtractInt(res.rawJson, "subscriptionLevel", 1);
         res.user.expiresAt = ExtractString(res.rawJson, "expiresAt");
         res.user.hwid = ExtractString(res.rawJson, "hwid");
         res.user.isLifetime = res.rawJson.find("\"isLifetime\":true") != std::string::npos;
@@ -335,7 +368,7 @@ private:
         WinHttpCloseHandle(hSession);
 #else
         (void)method; (void)path; (void)body; (void)useAuth;
-        out.message = "WinHTTP backend compiled for Windows. On Linux/macOS, wrap libcurl.";
+        out.message = "WinHTTP backend compiled for Windows. On Linux/macOS, link libcurl.";
 #endif
         return out;
     }

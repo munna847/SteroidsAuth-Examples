@@ -41,6 +41,7 @@ Namespace SteroidAuthVB
             _version = version.Trim()
             _hwid = "hwid_" & Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(Environment.MachineName & ":" & _appId))).Substring(0, 24).ToLowerInvariant()
             _http = New HttpClient() With {.BaseAddress = New Uri(baseUrl.TrimEnd("/"c) & "/")}
+            _http.DefaultRequestHeaders.UserAgent.ParseAdd("SteroidAuth-VBSDK/1.0")
         End Sub
 
         Public Sub New(name As String, ownerId As String, secret As String, Optional version As String = "1.0.0", Optional baseUrl As String = "https://steroidsauth.pages.dev")
@@ -51,6 +52,7 @@ Namespace SteroidAuthVB
             _version = version.Trim()
             _hwid = "hwid_" & Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(Environment.MachineName & ":" & _name))).Substring(0, 24).ToLowerInvariant()
             _http = New HttpClient() With {.BaseAddress = New Uri(baseUrl.TrimEnd("/"c) & "/")}
+            _http.DefaultRequestHeaders.UserAgent.ParseAdd("SteroidAuth-VBSDK/1.0")
         End Sub
 
         Public Async Function InitializeAsync() As Task(Of String)

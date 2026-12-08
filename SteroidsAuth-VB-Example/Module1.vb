@@ -7,32 +7,53 @@ Module Module1
         RunAsync().GetAwaiter().GetResult()
     End Sub
 
+    Function Ask(envKey As String, label As String, Optional fallback As String = "") As String
+        Dim v = Environment.GetEnvironmentVariable(envKey)
+        If Not String.IsNullOrWhiteSpace(v) Then Return v.Trim()
+        Console.Write(If(String.IsNullOrEmpty(fallback), label & ": ", label & " [" & fallback & "]: "))
+        Dim entered = Console.ReadLine()
+        If entered Is Nothing Then Return fallback
+        entered = entered.Trim()
+        Return If(String.IsNullOrEmpty(entered), fallback, entered)
+    End Function
+
     Async Function RunAsync() As Task
-        Console.WriteLine("=== Steroid Auth — Official VB.NET Example (https://steroidsauth.pages.dev) ===")
-        Console.Write("Public Application ID (app_...): ")
-        Dim appId = Console.ReadLine().Trim()
+        Console.WriteLine("================================================")
+        Console.WriteLine("  Steroid Auth — Official VB.NET Console Client ")
+        Console.WriteLine("  Endpoint: https://steroidsauth.pages.dev      ")
+        Console.WriteLine("================================================")
 
-        Using auth As New SteroidAuthClient(appId, "1.0.0", "https://steroidsauth.pages.dev")
+        Dim baseUrl = Ask("STEROID_API_URL", "API Base URL", "https://steroidsauth.pages.dev")
+        Dim appName = Ask("STEROID_APP_NAME", "App Name (leave blank for Public App ID)")
+
+        Using auth As SteroidAuthClient = If(
+            Not String.IsNullOrWhiteSpace(appName),
+            New SteroidAuthClient(appName, Ask("STEROID_OWNER_ID", "Owner ID"), Ask("STEROID_APP_SECRET", "App Secret"), "1.0.0", baseUrl),
+            New SteroidAuthClient(Ask("STEROID_APP_ID", "Public Application ID (app_...)"), "1.0.0", baseUrl)
+        )
+            Console.WriteLine("Connecting (HWID: " & auth.Hwid & ")...")
             Console.WriteLine("Init -> " & Await auth.InitializeAsync())
-            Console.WriteLine("1. Login | 2. Register | 3. License Key Only")
-            Dim choice = Console.ReadLine().Trim()
 
-            If choice = "1" Then
-                Console.Write("Username: ") : Dim u = Console.ReadLine().Trim()
-                Console.Write("Password: ") : Dim p = Console.ReadLine().Trim()
-                Console.WriteLine("Login -> " & Await auth.LoginAsync(u, p))
-            ElseIf choice = "2" Then
-                Console.Write("Username: ") : Dim u = Console.ReadLine().Trim()
-                Console.Write("Password: ") : Dim p = Console.ReadLine().Trim()
-                Console.Write("License Key (optional): ") : Dim k = Console.ReadLine().Trim()
-                Console.WriteLine("Register -> " & Await auth.RegisterAsync(u, p, "", k))
-            Else
-                Console.Write("License Key: ") : Dim k = Console.ReadLine().Trim()
-                Console.WriteLine("License -> " & Await auth.ActivateLicenseAsync(k))
-            End If
+            While True
+                Console.WriteLine(vbCrLf & "[1] Login | [2] Register | [3] License Only | [4] Session & Sub | [5] Logout & Exit")
+                Dim choice = Console.ReadLine()
+                If choice Is Nothing Then Exit While
+                choice = choice.Trim()
 
-            Console.WriteLine("Session -> " & Await auth.CheckSessionAsync())
-            Await auth.LogoutAsync()
+                If choice = "1" Then
+                    Console.WriteLine("Login -> " & Await auth.LoginAsync(Ask("STEROID_USERNAME", "Username"), Ask("STEROID_PASSWORD", "Password")))
+                ElseIf choice = "2" Then
+                    Console.WriteLine("Register -> " & Await auth.RegisterAsync(Ask("STEROID_USERNAME", "Username"), Ask("STEROID_PASSWORD", "Password"), Ask("STEROID_EMAIL", "Email (optional)"), Ask("STEROID_LICENSE_KEY", "License (optional)")))
+                ElseIf choice = "3" Then
+                    Console.WriteLine("License -> " & Await auth.ActivateLicenseAsync(Ask("STEROID_LICENSE_KEY", "License Key")))
+                ElseIf choice = "4" Then
+                    Console.WriteLine("Session -> " & Await auth.CheckSessionAsync())
+                ElseIf choice = "5" OrElse choice = "0" Then
+                    Await auth.LogoutAsync()
+                    Console.WriteLine("Signed out.")
+                    Exit While
+                End If
+            End While
         End Using
     End Function
 End Module

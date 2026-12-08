@@ -68,7 +68,7 @@ class SteroidAuthClient(
     }
 
     private fun post(path: String, body: String, auth: Boolean): String {
-        val builder = HttpRequest.newBuilder().uri(URI.create(cleanBase + path)).header("Content-Type", "application/json").POST(HttpRequest.BodyPublishers.ofString(body))
+        val builder = HttpRequest.newBuilder().uri(URI.create(cleanBase + path)).header("User-Agent", "SteroidAuth-KotlinSDK/1.0").header("Content-Type", "application/json").POST(HttpRequest.BodyPublishers.ofString(body))
         if (auth && accessToken != null) builder.header("Authorization", "Bearer $accessToken")
         return http.send(builder.build(), HttpResponse.BodyHandlers.ofString()).body()
     }

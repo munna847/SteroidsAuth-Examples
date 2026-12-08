@@ -99,7 +99,7 @@ public class SteroidAuthClient {
     }
 
     private String post(String path, String jsonBody, boolean auth) throws Exception {
-        var builder = HttpRequest.newBuilder().uri(URI.create(baseUrl + path)).header("Content-Type", "application/json").POST(HttpRequest.BodyPublishers.ofString(jsonBody));
+        var builder = HttpRequest.newBuilder().uri(URI.create(baseUrl + path)).header("User-Agent", "SteroidAuth-JavaSDK/1.0").header("Content-Type", "application/json").POST(HttpRequest.BodyPublishers.ofString(jsonBody));
         if (auth && accessToken != null) builder.header("Authorization", "Bearer " + accessToken);
         HttpResponse<String> response = http.send(builder.build(), HttpResponse.BodyHandlers.ofString());
         return response.body();

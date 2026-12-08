@@ -5,8 +5,6 @@
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <AssemblyName>SteroidsAuthWinForms</AssemblyName>
   </PropertyGroup>
-  <ItemGroup>
-    <Compile Include="..\SteroidAuth.cs" Link="SteroidAuth.cs" />
-  </ItemGroup>
 </Project>
