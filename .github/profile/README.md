@@ -1,10 +1,10 @@
 <div align="center">
 
-# Steroid Auth (`steroidsauth.pages.dev`)
+# Steroid Auth (`steroidsauth.site`)
 
 **Cloud Authentication, Hardware-ID Licensing, Variables & Remote File Vault Platform**
 
-[Live Dashboard](https://steroidsauth.pages.dev) • [Documentation](https://steroidsauth.pages.dev/docs) • [System Status](https://steroidsauth.pages.dev/status)
+[Live Dashboard](https://steroidsauth.site) • [Documentation](https://steroidsauth.site/docs) • [System Status](https://steroidsauth.site/status)
 
 </div>
 
@@ -36,7 +36,7 @@
 All official SDKs point by default to:
 
 ```text
-https://steroidsauth.pages.dev
+https://steroidsauth.site
 ```
 
-Obtain your **Application Name**, **Owner ID**, and **App Secret** (or **Public App ID**) from your [Steroid Auth Dashboard](https://steroidsauth.pages.dev/dashboard/applications).
+Obtain your **Application Name**, **Owner ID**, and **App Secret** (or **Public App ID**) from your [Steroid Auth Dashboard](https://steroidsauth.site/dashboard/applications).

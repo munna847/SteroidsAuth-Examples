@@ -33,7 +33,7 @@ type Client struct {
 
 func NewClient(applicationId, version, baseURL string) *Client {
 	if baseURL == "" {
-		baseURL = "https://steroidsauth.pages.dev"
+		baseURL = "https://steroidsauth.site"
 	}
 	return &Client{
 		ApplicationId: strings.TrimSpace(applicationId),
@@ -46,7 +46,7 @@ func NewClient(applicationId, version, baseURL string) *Client {
 
 func NewClientWithSecret(name, ownerId, secret, version, baseURL string) *Client {
 	if baseURL == "" {
-		baseURL = "https://steroidsauth.pages.dev"
+		baseURL = "https://steroidsauth.site"
 	}
 	return &Client{
 		Name:    strings.TrimSpace(name),

@@ -20,7 +20,7 @@ def print_banner() -> None:
   \___ \| __/ _ \ '__/ _ \| |/ _` ||  _  | | | | __| '_ \ 
   ____) | ||  __/ | | (_) | | (_| || | | | |_| | |_| | | |
  |_____/ \__\___|_|  \___/|_|\__,_|\_| |_/\__,_|\__|_| |_|
-         Official Python Client • https://steroidsauth.pages.dev
+         Official Python Client • https://steroidsauth.site
 """)
 
 
@@ -77,7 +77,7 @@ def main() -> None:
     preset_secret = ""
     version = "1.0.0"
 
-    base_url = ask("STEROID_API_URL", "API Base URL", "https://steroidsauth.pages.dev")
+    base_url = ask("STEROID_API_URL", "API Base URL", "https://steroidsauth.site")
     app_name = preset_name or ask("STEROID_APP_NAME", "App Name (leave blank for Public App ID mode)")
 
     if app_name:

@@ -53,10 +53,10 @@ async function dashboard(auth) {
 async function main() {
   console.log("================================================");
   console.log("  Steroid Auth — Official JavaScript Client     ");
-  console.log("  Endpoint: https://steroidsauth.pages.dev      ");
+  console.log("  Endpoint: https://steroidsauth.site      ");
   console.log("================================================\n");
 
-  const baseUrl = await ask("STEROID_API_URL", "API Base URL", "https://steroidsauth.pages.dev");
+  const baseUrl = await ask("STEROID_API_URL", "API Base URL", "https://steroidsauth.site");
   const name = await ask("STEROID_APP_NAME", "App Name (leave blank for Public App ID)");
 
   const auth = name

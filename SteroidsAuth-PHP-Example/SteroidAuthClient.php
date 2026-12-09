@@ -16,9 +16,9 @@ class SteroidAuthClient
     public function __construct(
         string $applicationIdOrName,
         string $versionOrOwnerId,
-        string $baseUrlOrSecret = 'https://steroidsauth.pages.dev',
+        string $baseUrlOrSecret = 'https://steroidsauth.site',
         ?string $versionIfSecret = null,
-        string $baseUrl = 'https://steroidsauth.pages.dev',
+        string $baseUrl = 'https://steroidsauth.site',
         ?string $hwid = null
     ) {
         if ($versionIfSecret !== null) {

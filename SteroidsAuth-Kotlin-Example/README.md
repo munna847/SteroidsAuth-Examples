@@ -1,6 +1,6 @@
 # Steroid Auth — Official Kotlin Example (`SteroidsAuth-Kotlin-Example`)
 
-Kotlin JVM client for **https://steroidsauth.pages.dev**.
+Kotlin JVM client for **https://steroidsauth.site**.
 
 ```bash
 kotlinc src/main/kotlin/com/steroidauth/sdk/SteroidAuthClient.kt Main.kt -include-runtime -d SteroidKotlin.jar

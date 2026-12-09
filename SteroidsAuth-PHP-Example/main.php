@@ -3,10 +3,10 @@ require_once __DIR__ . '/SteroidAuthClient.php';
 
 echo "================================================\n";
 echo "   Steroid Auth — Official PHP Client           \n";
-echo "   Endpoint: https://steroidsauth.pages.dev     \n";
+echo "   Endpoint: https://steroidsauth.site     \n";
 echo "================================================\n\n";
 
-$baseUrl = getenv('STEROID_API_URL') ?: 'https://steroidsauth.pages.dev';
+$baseUrl = getenv('STEROID_API_URL') ?: 'https://steroidsauth.site';
 $name = getenv('STEROID_APP_NAME') ?: readline("App Name (blank for Public App ID): ");
 $client = $name !== ''
     ? new SteroidAuthClient($name, readline("Owner ID (own_...): "), readline("App Secret (sec_...): "), '1.0.0', $baseUrl)

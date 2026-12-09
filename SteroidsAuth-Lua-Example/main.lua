@@ -2,7 +2,7 @@ local SteroidAuth = require("steroid_auth")
 
 print("================================================")
 print("   Steroid Auth — Official Lua Client           ")
-print("   Endpoint: https://steroidsauth.pages.dev     ")
+print("   Endpoint: https://steroidsauth.site     ")
 print("================================================")
 
 io.write("App Name (leave blank for Public App ID): ")

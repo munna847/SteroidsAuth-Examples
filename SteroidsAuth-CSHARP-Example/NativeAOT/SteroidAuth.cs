@@ -73,7 +73,7 @@ public sealed class SteroidAotClient : IDisposable
     public string Hwid { get; }
     public SessionUser? CurrentUser { get; private set; }
 
-    public SteroidAotClient(string applicationId, string version = "1.0.0", string baseUrl = "https://steroidsauth.pages.dev")
+    public SteroidAotClient(string applicationId, string version = "1.0.0", string baseUrl = "https://steroidsauth.site")
     {
         _appId = applicationId.Trim();
         _version = version;
@@ -82,7 +82,7 @@ public sealed class SteroidAotClient : IDisposable
         _http.DefaultRequestHeaders.UserAgent.ParseAdd("SteroidAuth-AOT/1.0");
     }
 
-    public SteroidAotClient(string name, string ownerId, string secret, string version = "1.0.0", string baseUrl = "https://steroidsauth.pages.dev")
+    public SteroidAotClient(string name, string ownerId, string secret, string version = "1.0.0", string baseUrl = "https://steroidsauth.site")
     {
         _name = name.Trim(); _ownerId = ownerId.Trim(); _secret = secret.Trim(); _version = version;
         Hwid = "aot_" + Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(Environment.MachineName + ":" + _name)))[..24].ToLowerInvariant();

@@ -14,10 +14,10 @@ public class Main {
         var sc = new Scanner(System.in);
         System.out.println("================================================");
         System.out.println("   Steroid Auth — Official Java Client          ");
-        System.out.println("   Endpoint: https://steroidsauth.pages.dev     ");
+        System.out.println("   Endpoint: https://steroidsauth.site     ");
         System.out.println("================================================");
 
-        String baseUrl = ask(sc, "STEROID_API_URL", "API Base URL", "https://steroidsauth.pages.dev");
+        String baseUrl = ask(sc, "STEROID_API_URL", "API Base URL", "https://steroidsauth.site");
         String appName = ask(sc, "STEROID_APP_NAME", "App Name (blank for Public App ID)", "");
         SteroidAuthClient client = !appName.isEmpty()
             ? new SteroidAuthClient(appName, ask(sc, "STEROID_OWNER_ID", "Owner ID", ""), ask(sc, "STEROID_APP_SECRET", "Secret", ""), "1.0.0", baseUrl)

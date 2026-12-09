@@ -1,4 +1,4 @@
--- Steroid Auth — Official Lua Client (https://steroidsauth.pages.dev)
+-- Steroid Auth — Official Lua Client (https://steroidsauth.site)
 -- Uses Lua standard library + curl CLI (works in standard Lua 5.3+/LuaJIT without external C rocks)
 
 local SteroidAuth = {}
@@ -15,7 +15,7 @@ function SteroidAuth.new(cfg)
     self.ownerId = cfg.ownerId or ""
     self.secret = cfg.secret or ""
     self.version = cfg.version or "1.0.0"
-    self.baseUrl = (cfg.baseUrl or "https://steroidsauth.pages.dev"):gsub("/+$", "")
+    self.baseUrl = (cfg.baseUrl or "https://steroidsauth.site"):gsub("/+$", "")
     self.hwid = cfg.hwid or ("hwid_lua_" .. tostring(os.time()))
     self.accessToken = nil
     return self

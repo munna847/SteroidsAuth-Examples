@@ -1,7 +1,7 @@
 const crypto = require("crypto");
 
 class SteroidAuthClient {
-  constructor({ applicationId, name, ownerId, secret, version = "1.0.0", baseUrl = "https://steroidsauth.pages.dev", hwid } = {}) {
+  constructor({ applicationId, name, ownerId, secret, version = "1.0.0", baseUrl = "https://steroidsauth.site", hwid } = {}) {
     this.applicationId = applicationId ? String(applicationId).trim() : "";
     this.name = name ? String(name).trim() : "";
     this.ownerId = ownerId ? String(ownerId).trim() : "";

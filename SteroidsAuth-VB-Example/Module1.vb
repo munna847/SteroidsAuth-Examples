@@ -20,10 +20,10 @@ Module Module1
     Async Function RunAsync() As Task
         Console.WriteLine("================================================")
         Console.WriteLine("  Steroid Auth — Official VB.NET Console Client ")
-        Console.WriteLine("  Endpoint: https://steroidsauth.pages.dev      ")
+        Console.WriteLine("  Endpoint: https://steroidsauth.site      ")
         Console.WriteLine("================================================")
 
-        Dim baseUrl = Ask("STEROID_API_URL", "API Base URL", "https://steroidsauth.pages.dev")
+        Dim baseUrl = Ask("STEROID_API_URL", "API Base URL", "https://steroidsauth.site")
         Dim appName = Ask("STEROID_APP_NAME", "App Name (leave blank for Public App ID)")
 
         Using auth As SteroidAuthClient = If(

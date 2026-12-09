@@ -13,10 +13,10 @@ fun main() {
     val sc = Scanner(System.`in`)
     println("================================================")
     println("   Steroid Auth — Official Kotlin Client        ")
-    println("   Endpoint: https://steroidsauth.pages.dev     ")
+    println("   Endpoint: https://steroidsauth.site     ")
     println("================================================")
 
-    val baseUrl = ask(sc, "STEROID_API_URL", "API Base URL", "https://steroidsauth.pages.dev")
+    val baseUrl = ask(sc, "STEROID_API_URL", "API Base URL", "https://steroidsauth.site")
     val appName = ask(sc, "STEROID_APP_NAME", "App Name (blank for Public App ID)")
     val client = if (appName.isNotEmpty()) {
         SteroidAuthClient(appName, ask(sc, "STEROID_OWNER_ID", "Owner ID"), ask(sc, "STEROID_APP_SECRET", "Secret"), "1.0.0", baseUrl)

@@ -1,6 +1,6 @@
 # Steroid Auth — Official C++ Example (`SteroidsAuth-CPP-Example`)
 
-Official header-only C++ integration for **https://steroidsauth.pages.dev**.
+Official header-only C++ integration for **https://steroidsauth.site**.
 
 ## Features Included
 - Zero external third-party JSON/HTTP dependencies on Windows (uses native **WinHTTP TLS** + Windows **MachineGuid HWID**).
@@ -10,7 +10,7 @@ Official header-only C++ integration for **https://steroidsauth.pages.dev**.
 
 ## Quick Start
 
-1. Open [Dashboard -> Applications](https://steroidsauth.pages.dev/dashboard/applications) and copy your `Name`, `Owner ID`, and `App Secret` (or `Public App ID`).
+1. Open [Dashboard -> Applications](https://steroidsauth.site/dashboard/applications) and copy your `Name`, `Owner ID`, and `App Secret` (or `Public App ID`).
 2. Edit `SteroidAuthCpp/main.cpp`:
 ```cpp
 steroid::SteroidAuthClient auth(
@@ -18,7 +18,7 @@ steroid::SteroidAuthClient auth(
     "own_your_owner_id",
     "sec_your_app_secret",
     "1.0.0",
-    "https://steroidsauth.pages.dev"
+    "https://steroidsauth.site"
 );
 ```
 3. Build & Run:

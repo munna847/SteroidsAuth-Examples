@@ -1,6 +1,6 @@
 # Steroid Auth — Official TypeScript Example (`SteroidsAuth-TypeScript-Example`)
 
-Strict TypeScript SDK for **https://steroidsauth.pages.dev**.
+Strict TypeScript SDK for **https://steroidsauth.site**.
 
 ```bash
 npm install

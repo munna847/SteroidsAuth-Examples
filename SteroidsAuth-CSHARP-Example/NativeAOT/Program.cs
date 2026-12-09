@@ -1,10 +1,10 @@
 using SteroidNativeAot;
 
-Console.WriteLine("=== Steroid Auth — Native AOT Client (https://steroidsauth.pages.dev) ===");
+Console.WriteLine("=== Steroid Auth — Native AOT Client (https://steroidsauth.site) ===");
 Console.Write("Public Application ID (app_...): ");
 var appId = Console.ReadLine()?.Trim() ?? "";
 
-using var client = new SteroidAotClient(appId, "1.0.0", "https://steroidsauth.pages.dev");
+using var client = new SteroidAotClient(appId, "1.0.0", "https://steroidsauth.site");
 var init = await client.InitializeAsync();
 Console.WriteLine($"Init: {init?.Success} — {init?.Message}");
 if (init?.Success != true) return;

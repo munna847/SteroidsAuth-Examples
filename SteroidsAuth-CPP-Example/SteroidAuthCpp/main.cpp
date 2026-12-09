@@ -27,7 +27,7 @@ static void PrintBanner() {
   \___ \| __/ _ \ '__/ _ \| |/ _` ||  _  | | | | __| '_ \ 
   ____) | ||  __/ | | (_) | | (_| || | | | |_| | |_| | | |
  |_____/ \__\___|_|  \___/|_|\__,_|\_| |_/\__,_|\__|_| |_|
-        Official C++ Client • https://steroidsauth.pages.dev
+        Official C++ Client • https://steroidsauth.site
 )" << "\n";
 }
 
@@ -112,7 +112,7 @@ int main(int argc, char* argv[]) {
     const std::string presetSecret = "";    // e.g. "sec_xxxxxxxx"
     const std::string presetVersion = "1.0.0";
 
-    std::string baseUrl = EnvOrPrompt("STEROID_API_URL", "API Base URL", "https://steroidsauth.pages.dev");
+    std::string baseUrl = EnvOrPrompt("STEROID_API_URL", "API Base URL", "https://steroidsauth.site");
     std::string appName = !presetName.empty() ? presetName : EnvOrPrompt("STEROID_APP_NAME", "App Name (leave blank for Public App ID)");
 
     std::unique_ptr<steroid::SteroidAuthClient> auth;

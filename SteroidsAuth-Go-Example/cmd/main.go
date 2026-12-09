@@ -23,10 +23,10 @@ func main() {
 
 	fmt.Println("================================================")
 	fmt.Println("   Steroid Auth — Official Go Client            ")
-	fmt.Println("   Endpoint: https://steroidsauth.pages.dev     ")
+	fmt.Println("   Endpoint: https://steroidsauth.site     ")
 	fmt.Println("================================================")
 
-	baseURL := ask("STEROID_API_URL", "API Base URL", "https://steroidsauth.pages.dev")
+	baseURL := ask("STEROID_API_URL", "API Base URL", "https://steroidsauth.site")
 	name := ask("STEROID_APP_NAME", "App Name (leave blank for Public App ID)", "")
 	var client *steroidauth.Client
 	if name != "" {

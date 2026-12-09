@@ -34,7 +34,7 @@ export class SteroidAuthClient {
     this.ownerId = config.ownerId?.trim();
     this.secret = config.secret?.trim();
     this.version = (config.version || "1.0.0").trim();
-    this.baseUrl = (config.baseUrl || "https://steroidsauth.pages.dev").replace(/\/+$/, "");
+    this.baseUrl = (config.baseUrl || "https://steroidsauth.site").replace(/\/+$/, "");
     this.hwid = config.hwid || `hwid_${globalThis.crypto.randomUUID().replace(/-/g, "").slice(0, 24)}`;
   }
 

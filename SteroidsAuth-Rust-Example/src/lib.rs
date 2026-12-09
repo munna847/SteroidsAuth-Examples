@@ -26,7 +26,7 @@ pub struct SteroidAuthClient {
 
 impl SteroidAuthClient {
     pub fn new(application_id: &str, version: &str, base_url: &str) -> Self {
-        let url = if base_url.is_empty() { "https://steroidsauth.pages.dev" } else { base_url };
+        let url = if base_url.is_empty() { "https://steroidsauth.site" } else { base_url };
         Self {
             application_id: application_id.trim().to_string(),
             name: String::new(),
@@ -41,7 +41,7 @@ impl SteroidAuthClient {
     }
 
     pub fn with_owner_secret(name: &str, owner_id: &str, secret: &str, version: &str, base_url: &str) -> Self {
-        let url = if base_url.is_empty() { "https://steroidsauth.pages.dev" } else { base_url };
+        let url = if base_url.is_empty() { "https://steroidsauth.site" } else { base_url };
         Self {
             application_id: String::new(),
             name: name.trim().to_string(),

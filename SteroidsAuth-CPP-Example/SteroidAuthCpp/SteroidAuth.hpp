@@ -45,7 +45,7 @@ public:
         std::string ownerId,
         std::string secret,
         std::string version,
-        std::string baseUrl = "https://steroidsauth.pages.dev",
+        std::string baseUrl = "https://steroidsauth.site",
         std::string hwid = "")
         : name_(std::move(name)),
           ownerId_(std::move(ownerId)),
@@ -57,7 +57,7 @@ public:
     static SteroidAuthClient FromAppId(
         std::string applicationId,
         std::string version = "1.0.0",
-        std::string baseUrl = "https://steroidsauth.pages.dev",
+        std::string baseUrl = "https://steroidsauth.site",
         std::string hwid = "") {
         SteroidAuthClient c("", "", "", std::move(version), std::move(baseUrl), std::move(hwid));
         c.appId_ = std::move(applicationId);

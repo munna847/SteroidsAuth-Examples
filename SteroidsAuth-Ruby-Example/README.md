@@ -1,6 +1,6 @@
 # Steroid Auth — Official Ruby Example (`SteroidsAuth-Ruby-Example`)
 
-Zero-dependency Ruby 3 SDK (`Net::HTTP` + `JSON`) for **https://steroidsauth.pages.dev**.
+Zero-dependency Ruby 3 SDK (`Net::HTTP` + `JSON`) for **https://steroidsauth.site**.
 
 ```bash
 ruby main.rb

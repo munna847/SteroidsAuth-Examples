@@ -42,8 +42,8 @@ async function dashboard(auth: SteroidAuthClient): Promise<void> {
 }
 
 async function main() {
-  console.log("=== Steroid Auth — Official TypeScript Example (https://steroidsauth.pages.dev) ===");
-  const baseUrl = await ask("STEROID_API_URL", "API Base URL", "https://steroidsauth.pages.dev");
+  console.log("=== Steroid Auth — Official TypeScript Example (https://steroidsauth.site) ===");
+  const baseUrl = await ask("STEROID_API_URL", "API Base URL", "https://steroidsauth.site");
   const name = await ask("STEROID_APP_NAME", "App Name (leave blank for Public App ID)");
   const auth = name
     ? new SteroidAuthClient({

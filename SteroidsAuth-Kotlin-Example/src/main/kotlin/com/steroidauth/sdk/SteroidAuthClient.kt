@@ -9,12 +9,12 @@ import java.util.UUID
 class SteroidAuthClient(
     private val applicationId: String = "",
     private val version: String = "1.0.0",
-    baseUrl: String = "https://steroidsauth.pages.dev",
+    baseUrl: String = "https://steroidsauth.site",
     private val name: String = "",
     private val ownerId: String = "",
     private val secret: String = ""
 ) {
-    constructor(name: String, ownerId: String, secret: String, version: String, baseUrl: String = "https://steroidsauth.pages.dev") :
+    constructor(name: String, ownerId: String, secret: String, version: String, baseUrl: String = "https://steroidsauth.site") :
         this(applicationId = "", version = version, baseUrl = baseUrl, name = name, ownerId = ownerId, secret = secret)
 
     private val cleanBase = baseUrl.trimEnd('/')

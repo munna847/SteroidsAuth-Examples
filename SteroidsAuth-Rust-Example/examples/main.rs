@@ -14,10 +14,10 @@ fn prompt(label: &str, default: &str) -> String {
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
     println!("================================================");
     println!("   Steroid Auth — Official Rust Client          ");
-    println!("   Endpoint: https://steroidsauth.pages.dev     ");
+    println!("   Endpoint: https://steroidsauth.site     ");
     println!("================================================");
 
-    let base_url = std::env::var("STEROID_API_URL").unwrap_or_else(|_| "https://steroidsauth.pages.dev".into());
+    let base_url = std::env::var("STEROID_API_URL").unwrap_or_else(|_| "https://steroidsauth.site".into());
     let app_name = std::env::var("STEROID_APP_NAME").unwrap_or_else(|_| prompt("App Name (leave blank for Public App ID)", ""));
     let mut client = if !app_name.is_empty() {
         let owner = std::env::var("STEROID_OWNER_ID").unwrap_or_else(|_| prompt("Owner ID", ""));

@@ -15,13 +15,13 @@ internal static class Program
             WriteWarn("[!] Notice: Managed debugger attached (dev inspection mode).");
         }
 
-        // Option A: Paste your credentials directly from https://steroidsauth.pages.dev/dashboard
+        // Option A: Paste your credentials directly from https://steroidsauth.site/dashboard
         const string presetName = "";      // e.g. "MyAwesomeApp"
         const string presetOwnerId = "";   // e.g. "own_xxxxxxxx"
         const string presetSecret = "";    // e.g. "sec_xxxxxxxx"
         const string version = "1.0.0";
 
-        var baseUrl = EnvOrAsk("STEROID_API_URL", "API Base URL", "https://steroidsauth.pages.dev");
+        var baseUrl = EnvOrAsk("STEROID_API_URL", "API Base URL", "https://steroidsauth.site");
         var appName = !string.IsNullOrWhiteSpace(presetName)
             ? presetName
             : EnvOrAsk("STEROID_APP_NAME", "App Name (leave blank for Public App ID mode)");
@@ -206,7 +206,7 @@ internal static class Program
   \___ \| __/ _ \ '__/ _ \| |/ _` ||  _  | | | | __| '_ \ 
   ____) | ||  __/ | | (_) | | (_| || | | | |_| | |_| | | |
  |_____/ \__\___|_|  \___/|_|\__,_|\_| |_/\__,_|\__|_| |_|
-        Official C# Console Client • https://steroidsauth.pages.dev
+        Official C# Console Client • https://steroidsauth.site
 ");
         Console.ResetColor();
     }

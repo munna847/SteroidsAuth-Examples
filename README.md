@@ -4,8 +4,8 @@
 
 **Cloud Authentication, Hardware-ID Licensing, Encrypted Variables & Remote File Vault**
 
-[![Live Platform](https://img.shields.io/badge/Platform-steroidsauth.pages.dev-FF1E38?style=for-the-badge)](https://steroidsauth.pages.dev)
-[![Documentation](https://img.shields.io/badge/Docs-Read_API_Docs-13090C?style=for-the-badge)](https://steroidsauth.pages.dev/docs)
+[![Live Platform](https://img.shields.io/badge/Platform-steroidsauth.site-FF1E38?style=for-the-badge)](https://steroidsauth.site)
+[![Documentation](https://img.shields.io/badge/Docs-Read_API_Docs-13090C?style=for-the-badge)](https://steroidsauth.site/docs)
 
 </div>
 
@@ -14,10 +14,10 @@
 All SDKs and example applications in this repository connect out-of-the-box to:
 
 ```text
-https://steroidsauth.pages.dev
+https://steroidsauth.site
 ```
 
-Obtain your **Application Name**, **Owner ID**, and **App Secret** (or **Public App ID**) from [Dashboard → Applications](https://steroidsauth.pages.dev/dashboard/applications).
+Obtain your **Application Name**, **Owner ID**, and **App Secret** (or **Public App ID**) from [Dashboard → Applications](https://steroidsauth.site/dashboard/applications).
 
 ---
 

@@ -12,7 +12,7 @@ sub new {
         owner_id       => $args{owner_id} // '',
         secret         => $args{secret} // '',
         version        => $args{version} // '1.0.0',
-        base_url       => ($args{base_url} // 'https://steroidsauth.pages.dev'),
+        base_url       => ($args{base_url} // 'https://steroidsauth.site'),
         hwid           => $args{hwid} // ('hwid_perl_' . time()),
         access_token   => undef,
         http           => HTTP::Tiny->new(timeout => 20),

@@ -1,7 +1,7 @@
 {
   "name": "steroid-auth-ts-example",
   "version": "1.0.0",
-  "description": "Official TypeScript SDK & CLI Example for Steroid Auth (https://steroidsauth.pages.dev)",
+  "description": "Official TypeScript SDK & CLI Example for Steroid Auth (https://steroidsauth.site)",
   "main": "dist/index.js",
   "scripts": {
     "build": "tsc",

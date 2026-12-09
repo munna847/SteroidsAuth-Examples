@@ -6,7 +6,7 @@ require "uri"
 class SteroidAuthClient
   attr_reader :hwid, :access_token, :current_user
 
-  def initialize(application_id: "", name: "", owner_id: "", secret: "", version: "1.0.0", base_url: "https://steroidsauth.pages.dev", hwid: nil)
+  def initialize(application_id: "", name: "", owner_id: "", secret: "", version: "1.0.0", base_url: "https://steroidsauth.site", hwid: nil)
     @application_id = application_id.strip
     @name = name.strip
     @owner_id = owner_id.strip

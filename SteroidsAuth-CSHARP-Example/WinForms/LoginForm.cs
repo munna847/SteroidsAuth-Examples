@@ -18,7 +18,7 @@ public sealed class LoginForm : Form
     private readonly Button _loginBtn = new() { Text = "Login", Left = 147, Top = 206, Width = 114, Height = 36 };
     private readonly Button _registerBtn = new() { Text = "Register", Left = 270, Top = 206, Width = 114, Height = 36 };
     private readonly Button _upgradeBtn = new() { Text = "Upgrade Existing Account", Left = 24, Top = 248, Width = 360, Height = 32 };
-    private readonly Label _status = new() { Left = 24, Top = 290, Width = 360, Height = 50, Text = "Connected to https://steroidsauth.pages.dev" };
+    private readonly Label _status = new() { Left = 24, Top = 290, Width = 360, Height = 50, Text = "Connected to https://steroidsauth.site" };
 
     public LoginForm()
     {
@@ -62,8 +62,8 @@ public sealed class LoginForm : Form
     private SteroidAuthClient BuildClient()
     {
         if (!string.IsNullOrWhiteSpace(_nameBox.Text))
-            return new SteroidAuthClient(_nameBox.Text.Trim(), _ownerBox.Text.Trim(), _secretBox.Text.Trim(), "1.0.0", "https://steroidsauth.pages.dev");
-        return new SteroidAuthClient(_appIdBox.Text.Trim(), "1.0.0", "https://steroidsauth.pages.dev");
+            return new SteroidAuthClient(_nameBox.Text.Trim(), _ownerBox.Text.Trim(), _secretBox.Text.Trim(), "1.0.0", "https://steroidsauth.site");
+        return new SteroidAuthClient(_appIdBox.Text.Trim(), "1.0.0", "https://steroidsauth.site");
     }
 
     private async Task RunAuth(string mode)

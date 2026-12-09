@@ -2,7 +2,7 @@ require_relative "steroid_auth"
 
 puts "================================================"
 puts "   Steroid Auth — Official Ruby Client          "
-puts "   Endpoint: https://steroidsauth.pages.dev     "
+puts "   Endpoint: https://steroidsauth.site     "
 puts "================================================"
 
 print "App Name (leave blank for Public App ID): "

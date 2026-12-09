@@ -33,7 +33,7 @@ Namespace SteroidAuthVB
             End Get
         End Property
 
-        Public Sub New(applicationId As String, Optional version As String = "1.0.0", Optional baseUrl As String = "https://steroidsauth.pages.dev")
+        Public Sub New(applicationId As String, Optional version As String = "1.0.0", Optional baseUrl As String = "https://steroidsauth.site")
             _appId = applicationId.Trim()
             _name = ""
             _ownerId = ""
@@ -44,7 +44,7 @@ Namespace SteroidAuthVB
             _http.DefaultRequestHeaders.UserAgent.ParseAdd("SteroidAuth-VBSDK/1.0")
         End Sub
 
-        Public Sub New(name As String, ownerId As String, secret As String, Optional version As String = "1.0.0", Optional baseUrl As String = "https://steroidsauth.pages.dev")
+        Public Sub New(name As String, ownerId As String, secret As String, Optional version As String = "1.0.0", Optional baseUrl As String = "https://steroidsauth.site")
             _appId = ""
             _name = name.Trim()
             _ownerId = ownerId.Trim()

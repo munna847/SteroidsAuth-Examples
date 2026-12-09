@@ -7,7 +7,7 @@ use Data::Dumper;
 
 print "================================================\n";
 print "   Steroid Auth — Official Perl Client          \n";
-print "   Endpoint: https://steroidsauth.pages.dev     \n";
+print "   Endpoint: https://steroidsauth.site     \n";
 print "================================================\n\n";
 
 print "App Name (leave blank for Public App ID): ";

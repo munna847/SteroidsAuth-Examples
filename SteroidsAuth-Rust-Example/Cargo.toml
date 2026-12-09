@@ -2,7 +2,7 @@
 name = "steroid_auth"
 version = "1.0.0"
 edition = "2021"
-description = "Official Rust SDK for Steroid Auth (https://steroidsauth.pages.dev)"
+description = "Official Rust SDK for Steroid Auth (https://steroidsauth.site)"
 license = "MIT"
 
 [dependencies]

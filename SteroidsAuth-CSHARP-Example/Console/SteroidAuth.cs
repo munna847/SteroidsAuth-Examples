@@ -116,7 +116,7 @@ public sealed class SteroidAuthClient : IDisposable
         string ownerId,
         string secret,
         string version,
-        string baseUrl = "https://steroidsauth.pages.dev",
+        string baseUrl = "https://steroidsauth.site",
         string? hwid = null)
     {
         _name = name.Trim();
@@ -131,7 +131,7 @@ public sealed class SteroidAuthClient : IDisposable
     public SteroidAuthClient(
         string applicationId,
         string version = "1.0.0",
-        string baseUrl = "https://steroidsauth.pages.dev",
+        string baseUrl = "https://steroidsauth.site",
         string? hwid = null)
     {
         _applicationId = applicationId.Trim();

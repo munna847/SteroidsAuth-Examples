@@ -102,7 +102,7 @@
                                         <ColumnDefinition Width="150"/>
                                     </Grid.ColumnDefinitions>
                                     <TextBox x:Name="AppIdBox" Style="{StaticResource GlowTextBox}" ToolTip="Public Application ID"/>
-                                    <TextBox x:Name="ApiUrlBox" Grid.Column="2" Style="{StaticResource GlowTextBox}" Text="https://steroidsauth.pages.dev" ToolTip="API Base URL"/>
+                                    <TextBox x:Name="ApiUrlBox" Grid.Column="2" Style="{StaticResource GlowTextBox}" Text="https://steroidsauth.site" ToolTip="API Base URL"/>
                                 </Grid>
 
                                 <!-- Mode Tabs -->

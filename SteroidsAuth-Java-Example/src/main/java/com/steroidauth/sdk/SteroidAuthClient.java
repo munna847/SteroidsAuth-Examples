@@ -24,7 +24,7 @@ public class SteroidAuthClient {
         this.ownerId = "";
         this.secret = "";
         this.version = version.trim();
-        this.baseUrl = (baseUrl == null || baseUrl.isBlank() ? "https://steroidsauth.pages.dev" : baseUrl).replaceAll("/+$", "");
+        this.baseUrl = (baseUrl == null || baseUrl.isBlank() ? "https://steroidsauth.site" : baseUrl).replaceAll("/+$", "");
         this.hwid = "hwid_" + UUID.randomUUID().toString().replace("-", "").substring(0, 24);
         this.http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(15)).build();
     }
@@ -35,7 +35,7 @@ public class SteroidAuthClient {
         this.ownerId = ownerId.trim();
         this.secret = secret.trim();
         this.version = version.trim();
-        this.baseUrl = (baseUrl == null || baseUrl.isBlank() ? "https://steroidsauth.pages.dev" : baseUrl).replaceAll("/+$", "");
+        this.baseUrl = (baseUrl == null || baseUrl.isBlank() ? "https://steroidsauth.site" : baseUrl).replaceAll("/+$", "");
         this.hwid = "hwid_" + UUID.randomUUID().toString().replace("-", "").substring(0, 24);
         this.http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(15)).build();
     }

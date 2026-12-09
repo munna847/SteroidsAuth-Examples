@@ -22,7 +22,7 @@ class SteroidResponse:
 
 
 class SteroidAuthClient:
-    """Official zero-dependency Python SDK for Steroid Auth (https://steroidsauth.pages.dev)."""
+    """Official zero-dependency Python SDK for Steroid Auth (https://steroidsauth.site)."""
 
     def __init__(
         self,
@@ -31,7 +31,7 @@ class SteroidAuthClient:
         secret: str = "",
         version: str = "1.0.0",
         application_id: str = "",
-        base_url: str = "https://steroidsauth.pages.dev",
+        base_url: str = "https://steroidsauth.site",
         timeout: float = 15.0,
         hwid: Optional[str] = None,
     ) -> None:

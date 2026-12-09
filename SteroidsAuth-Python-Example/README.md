@@ -1,6 +1,6 @@
 # Steroid Auth — Official Python Example (`SteroidsAuth-Python-Example`)
 
-Zero-dependency Python 3 integration for **https://steroidsauth.pages.dev**.
+Zero-dependency Python 3 integration for **https://steroidsauth.site**.
 
 ## Run
 ```bash
